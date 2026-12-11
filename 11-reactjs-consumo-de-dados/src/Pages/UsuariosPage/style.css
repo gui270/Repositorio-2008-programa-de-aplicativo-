@@ -1,0 +1,63 @@
+.usuarios-page {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.usuarios-page > h1 {
+  margin: 0 0 8px;
+  color: var(--senai-navy);
+  font-size: clamp(32px, 5vw, 48px);
+  letter-spacing: -1.2px;
+}
+
+.usuarios-page > p {
+  margin: 0 0 28px;
+  color: var(--muted);
+}
+
+.lista-usuarios {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.usuario-card {
+  position: relative;
+  padding: 20px 20px 20px 24px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 10px 28px rgba(16, 42, 67, 0.07);
+  overflow: hidden;
+}
+
+.usuario-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 5px;
+  background: var(--senai-blue);
+}
+
+.usuario-card p {
+  margin: 5px 0;
+  color: #475467;
+  word-break: break-word;
+}
+
+.usuario-card p:first-child {
+  color: var(--senai-navy);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+@media (max-width: 640px) {
+  .lista-usuarios {
+    grid-template-columns: 1fr;
+  }
+}

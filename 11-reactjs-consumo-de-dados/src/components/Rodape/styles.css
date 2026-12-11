@@ -1,0 +1,24 @@
+footer {
+  background: var(--senai-navy);
+  color: #d8e2ec;
+  min-height: 88px;
+  padding: 22px max(20px, calc((100% - 1120px) / 2));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-top: 4px solid var(--senai-red);
+  font-size: 13px;
+}
+
+footer p {
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  footer {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+  }
+}

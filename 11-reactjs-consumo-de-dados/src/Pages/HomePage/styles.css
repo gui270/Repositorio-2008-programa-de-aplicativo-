@@ -1,0 +1,62 @@
+.home-page {
+  min-height: 430px;
+  padding: 64px;
+  display: flex;
+  align-items: center;
+  border-radius: 18px;
+  overflow: hidden;
+  position: relative;
+  background:
+    linear-gradient(90deg, rgba(16, 42, 67, 0.96) 0%, rgba(16, 42, 67, 0.84) 54%, rgba(16, 42, 67, 0.25) 100%),
+    url('../../assets/hero.png') center/cover no-repeat;
+  box-shadow: 0 22px 50px rgba(16, 42, 67, 0.14);
+}
+
+.home-page::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 42%;
+  height: 8px;
+  background: var(--senai-red);
+}
+
+.home-copy {
+  max-width: 560px;
+  position: relative;
+  z-index: 1;
+}
+
+.home-copy h1 {
+  margin: 12px 0 14px;
+  color: #fff;
+  font-size: clamp(44px, 7vw, 72px);
+  line-height: 0.98;
+  letter-spacing: -2.5px;
+}
+
+.home-copy p {
+  margin: 0;
+  color: #dbe8f3;
+  font-size: clamp(17px, 2vw, 21px);
+  line-height: 1.6;
+}
+
+.home-copy .page-eyebrow {
+  color: #fff;
+  background: var(--senai-red);
+  padding: 8px 12px;
+  border-radius: 4px;
+}
+
+@media (max-width: 640px) {
+  .home-page {
+    min-height: 380px;
+    padding: 36px 24px;
+  }
+
+  .home-copy h1 {
+    letter-spacing: -1.5px;
+  }
+}

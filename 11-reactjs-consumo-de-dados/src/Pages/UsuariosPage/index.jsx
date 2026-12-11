@@ -1,41 +1,39 @@
+import { useEffect, useState } from 'react'
 import './style.css'
+import api from '../../services/api'
 
-export default function UsuariosPage()_{
-    //CRIANDO UMA LISTA PARA CARREGAR OS DADOS DE BANCO DE DADOS.
-    const {usuarios, setUsuarios} = useState({})  'usuarios is assigned a value but never used.
+export default function UsuariosPage() {
+  const [usuarios, setUsuarios] = useState([])
 
-    //FUNÇÃO PARA CARREGAR OS DADOS DOS USUARIOS.
-    useEffect(() => {
-        async function carregarDados() {
-            try { 
-                const response = await api.get('/usuarios') 
-                setUsuarios(response.data)
+  useEffect(() => {
+    async function carregarDados() {
+      try {
+        const response = await api.get('/usuarios')
+        setUsuarios(response.data)
+      } catch (error) {
+        console.log('Erro ao buscar dados dos usuarios', error)
+      }
+    }
 
-            }catch (error){
-                console.log('Erro ao buscar dados dos usuarios',error)
-            }
-            carregarDados()
-        }
+    carregarDados()
+  }, [])
 
-    }, [])
-    
-    return (
-        <div>
-            <h1>Usuarios cadastrados</h1>
-            <P>Consulte os usuarios cadastradosno sistema.</P>
+  return (
+    <div className="usuarios-page">
+      <h1>Usuarios cadastrados</h1>
+      <p>Consulte os usuarios cadastrados no sistema.</p>
 
-            <ul>
-                {Usuarios.map(usuario => (
-            <li key={usuario.email}>
-                <div>
-                {usuario.nome}
-                {usuario.email}
-                {usuario.telefone}
-                
-                </div>
-            </li>
-            </ul>
-        </div>
-    )
-            
-        }
+      <ul className="lista-usuarios">
+        {usuarios.map(usuario => (
+          <li className="usuario-card" key={usuario.email}>
+            <div>
+              <p>{usuario.nome}</p>
+              <p>{usuario.email}</p>
+              <p>{usuario.telefone}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
